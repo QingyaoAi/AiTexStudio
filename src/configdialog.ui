@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Configure TeXstudio</string>
+   <string>Configure AiTexStudio</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_19">
    <property name="leftMargin">
@@ -2478,7 +2478,7 @@ to render the characters. Since Unicode is not natively supported by LaTeX, you 
                   <item row="25" column="0">
                    <widget class="QLabel" name="label_85">
                     <property name="toolTip">
-                     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;External programs (such as Zotero) can push citations into TeXstudio by calling: &lt;span style=&quot; font-family:'monospace';&quot;&gt;texstudio --insert-cite &amp;quot;citation&amp;quot;&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;If the cursor is not already within a citation command, the &amp;quot;command&amp;quot; given here is used as \cite-command.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;External programs (such as Zotero) can push citations into AiTexStudio by calling: &lt;span style=&quot; font-family:'monospace';&quot;&gt;AiTexStudio --insert-cite &amp;quot;citation&amp;quot;&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;If the cursor is not already within a citation command, the &amp;quot;command&amp;quot; given here is used as \cite-command.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                     </property>
                     <property name="text">
                      <string>Latex Command for pushed citations:</string>
@@ -3702,7 +3702,7 @@ Examples:
                   <item row="4" column="3">
                    <widget class="QCheckBox" name="cbAIUseTools">
                     <property name="toolTip">
-                     <string>The LLM receives a list of available functions from TeXstudio.
+                     <string>The LLM receives a list of available functions from AiTexStudio.
 It can ask the program to run those functions during an ai query to retrieve more information on the document.
 This may lead to unwanted data transfer to the AI provider.
 </string>
@@ -3891,7 +3891,7 @@ This may lead to unwanted data transfer to the AI provider.
                   <item row="8" column="0">
                    <widget class="QLabel" name="label_81">
                     <property name="toolTip">
-                     <string>Arguments passed when starting LanguageTool. This option only has an effect if LanguageTool is started from TeXstudio (i.e. not for an already running server).</string>
+                     <string>Arguments passed when starting LanguageTool. This option only has an effect if LanguageTool is started from AiTexStudio (i.e. not for an already running server).</string>
                     </property>
                     <property name="text">
                      <string>LT Arguments:</string>
@@ -3953,7 +3953,7 @@ This may lead to unwanted data transfer to the AI provider.
                   <item row="8" column="1">
                    <widget class="QLineEdit" name="lineEditGrammarLTArguments">
                     <property name="toolTip">
-                     <string>Arguments passed when starting LanguageTool. This option only has an effect if LanguageTool is started from TeXstudio (i.e. not for an already running server).</string>
+                     <string>Arguments passed when starting LanguageTool. This option only has an effect if LanguageTool is started from AiTexStudio (i.e. not for an already running server).</string>
                     </property>
                    </widget>
                   </item>

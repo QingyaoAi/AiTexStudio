@@ -1,14 +1,14 @@
-!define APPNAME "TeXstudio"
-!define DESCRIPTION "TeXstudio is a fully featured LaTeX editor."
+!define APPNAME "AiTexStudio"
+!define DESCRIPTION "AiTexStudio is a fully featured LaTeX editor."
 # These three must be integers
 !define VERSIONMAJOR 4
 !define VERSIONMINOR 9
 !define VERSIONBUILD 11
 # These will be displayed by the "Click here for support information" link in "Add/Remove Programs"
 # It is possible to use "mailto:" links in here to open the email client
-!define HELPURL "https://texstudio.org" # "Support Information" link
-!define UPDATEURL "https://texstudio.org" # "Product Updates" link
-!define ABOUTURL "https://texstudio.org" # "Publisher" link
+!define HELPURL "https://github.com/QingyaoAi/AiTexStudio" # "Support Information" link
+!define UPDATEURL "https://github.com/QingyaoAi/AiTexStudio/releases" # "Product Updates" link
+!define ABOUTURL "https://github.com/QingyaoAi/AiTexStudio" # "Publisher" link
 
 !include "FileAssociation.nsh"
 
@@ -17,11 +17,11 @@
 !include "MUI2.nsh"
 
 # define the name of the installer
-Outfile "texstudio_installer.exe"
+Outfile "AiTexStudio_installer.exe"
 
 RequestExecutionLevel admin ;Require admin rights on NT6+ (When UAC is turned on)
 
-InstallDir "$PROGRAMFILES\texstudio"
+InstallDir "$PROGRAMFILES\AiTexStudio"
 
 # Get installation folder from registry if available
 InstallDirRegKey HKCU "Software\${APPNAME}" ""
@@ -147,7 +147,7 @@ Delete $INSTDIR\*
 SetOutPath $INSTDIR
 
 # define what to install and place it in the output path
-File texstudio.exe
+File AiTexStudio.exe
 
 File package-zip\*.dll
 
@@ -223,12 +223,12 @@ WriteRegStr HKCU "Software\${APPNAME}" "" $INSTDIR
 WriteUninstaller $INSTDIR\uninstall.exe
 
 # associate .tex
-${registerExtension} $INSTDIR\texstudio.exe ".tex" "tex File"
-${registerExtension} $INSTDIR\texstudio.exe ".txss" "txs Session File"
+${registerExtension} $INSTDIR\AiTexStudio.exe ".tex" "tex File"
+${registerExtension} $INSTDIR\AiTexStudio.exe ".txss" "txs Session File"
 
 # Start Menu
 createShortCut "$SMPROGRAMS\${APPNAME}.lnk" \
-"$INSTDIR\texstudio.exe" "" ""
+"$INSTDIR\AiTexStudio.exe" "" ""
 
 # Registry information for add/remove programs
 	WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APPNAME}" "DisplayName" "${APPNAME} - ${DESCRIPTION}"

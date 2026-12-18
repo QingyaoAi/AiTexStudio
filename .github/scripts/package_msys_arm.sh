@@ -13,20 +13,20 @@ cp /ucrt64/bin/qmake-qt6.exe /ucrt64/bin/qmake.exe
 fi
 echo "copy qt dlls and plugins"
 mkdir -p package-zip
-cp texstudio.exe package-zip/
+cp AiTexStudio.exe package-zip/
 cd package-zip
 #cp /mingw64/bin/libicudt68.dll /mingw64/bin/icudt68.dll
 # copy of translations apparently broken currently
-windeployqt6  --no-qml --qmlcore --no-translations texstudio.exe
+windeployqt6  --no-qml --qmlcore --no-translations AiTexStudio.exe
 echo "copy dlls"
-#ldd texstudio.exe | awk '{print $3}'| grep ming | xargs -I{} cp -u {} .
-ldd texstudio.exe | awk '{print $3}'| grep clang | xargs -I{} cp -u {} .
+#ldd AiTexStudio.exe | awk '{print $3}'| grep ming | xargs -I{} cp -u {} .
+ldd AiTexStudio.exe | awk '{print $3}'| grep clang | xargs -I{} cp -u {} .
 # force ssl/crypto copy
-#ldd texstudio.exe | awk '{print $3}'| grep libcrypto | xargs -I{} cp -u {} .
-#ldd texstudio.exe | awk '{print $3}'| grep libssl | xargs -I{} cp -u {} .
+#ldd AiTexStudio.exe | awk '{print $3}'| grep libcrypto | xargs -I{} cp -u {} .
+#ldd AiTexStudio.exe | awk '{print $3}'| grep libssl | xargs -I{} cp -u {} .
 # check copied dlls
 echo "check dlls"
-ldd texstudio.exe
+ldd AiTexStudio.exe
 cd ..
 echo "copy directories"
 mkdir -p ./package-zip/translations
@@ -51,20 +51,20 @@ cd package-zip
 cp -r $MSYSTEM_PREFIX/share/poppler share
 cd ..
 echo "make installer"
-cp ../utilities/texstudio-msys.nsi .
+cp ../utilities/AiTexStudio-msys.nsi .
 cp ../utilities/FileAssociation.nsh .
-/clang64/bin/makensis texstudio-msys.nsi # skip for now
+/clang64/bin/makensis AiTexStudio-msys.nsi # skip for now
 # zip package
 cd package-zip
 mkdir config
-zip -r ./texstudio-win-qt6-${VERSION_NAME}.zip *
+zip -r ./AiTexStudio-win-qt6-${VERSION_NAME}.zip *
 
 cd ..
-sha256sum ./texstudio_installer.exe
-sha256sum ./texstudio.exe
-sha256sum ./package-zip/texstudio-win-qt6-${VERSION_NAME}.zip
-cp ./package-zip/texstudio-win-qt6-${VERSION_NAME}.zip ../texstudio-${GIT_VERSION}-win-arm-portable-qt6.zip
-cp ./texstudio_installer.exe ../texstudio-${GIT_VERSION}-win-qt6.exe
-cp ./texstudio_installer.exe ../texstudio-${GIT_VERSION}-win-arm-qt6.exe
-cp ./texstudio_installer.exe ../texstudio-win-qt6-${VERSION_NAME}.exe
-cp ./texstudio_installer.exe ../texstudio-win-arm-qt6-${VERSION_NAME}.exe
+sha256sum ./AiTexStudio_installer.exe
+sha256sum ./AiTexStudio.exe
+sha256sum ./package-zip/AiTexStudio-win-qt6-${VERSION_NAME}.zip
+cp ./package-zip/AiTexStudio-win-qt6-${VERSION_NAME}.zip ../AiTexStudio-${GIT_VERSION}-win-arm-portable-qt6.zip
+cp ./AiTexStudio_installer.exe ../AiTexStudio-${GIT_VERSION}-win-qt6.exe
+cp ./AiTexStudio_installer.exe ../AiTexStudio-${GIT_VERSION}-win-arm-qt6.exe
+cp ./AiTexStudio_installer.exe ../AiTexStudio-win-qt6-${VERSION_NAME}.exe
+cp ./AiTexStudio_installer.exe ../AiTexStudio-win-arm-qt6-${VERSION_NAME}.exe

@@ -1,5 +1,5 @@
 
-To compile and install TeXstudio, write:
+To compile and install AiTexStudio, write:
 mkdir build
 cd build
 cmake ..

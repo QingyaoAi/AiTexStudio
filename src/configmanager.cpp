@@ -834,7 +834,7 @@ QString ConfigManager::iniPath()
 	if (!persistentConfig) {
 		QString configDir = configDirOverride;
 		if (configDir.isEmpty()) configDir = portableConfigDir();
-		return configDir + "/texstudio.ini";
+		return configDir + "/AiTexStudio.ini";
 	}
 	return configFileName;
 }
@@ -857,7 +857,7 @@ QSettings *ConfigManager::newQSettings()
 	if (isPortableMode()) {
 		return new QSettings(iniPath(), QSettings::IniFormat);
 	} else {
-		return new QSettings(QSettings::IniFormat, QSettings::UserScope, "texstudio", "texstudio");
+		return new QSettings(QSettings::IniFormat, QSettings::UserScope, "AiTexStudio", "AiTexStudio");
 	}
 }
 
@@ -935,11 +935,11 @@ QSettings *ConfigManager::readSettings(bool reread)
 #endif
 			fallBackPaths << PREFIX"/share/hunspell" << PREFIX"/share/myspell"
                           << "/usr/share/hunspell" << "/usr/share/myspell"
-                          << parseDir("[txs-app-dir]/../share/texstudio")
-                          << parseDir("[txs-app-dir]/../usr/share/texstudio") ;
+                          << parseDir("[txs-app-dir]/../share/AiTexStudio")
+                          << parseDir("[txs-app-dir]/../usr/share/AiTexStudio") ;
 #endif
 #ifdef Q_OS_MAC
-            fallBackPaths << parseDir("[txs-app-dir]/../Resources") << "/Applications/texstudio.app/Contents/Resources";
+            fallBackPaths << parseDir("[txs-app-dir]/../Resources") << "/Applications/AiTexStudio.app/Contents/Resources";
 #endif
 			dic = findResourceFile(QString(QLocale::system().name()) + ".dic", true, temp, fallBackPaths);
             if (dic == "") dic = findResourceFile("en_US.dic", true, temp, fallBackPaths);
@@ -976,8 +976,8 @@ QSettings *ConfigManager::readSettings(bool reread)
 		QStringList fallBackPaths;
 #ifdef Q_OS_LINUX
         fallBackPaths << PREFIX"/share/mythes" << "/usr/share/mythes"
-                      << parseDir("[txs-app-dir]/../share/texstudio")
-                      << parseDir("[txs-app-dir]/../usr/share/texstudio") ;
+                      << parseDir("[txs-app-dir]/../share/AiTexStudio")
+                      << parseDir("[txs-app-dir]/../usr/share/AiTexStudio") ;
 #endif
 		thesaurus_database = findResourceFile("th_" + QString(QLocale::system().name()) + "_v2.dat", true, preferredPaths, fallBackPaths);
 		if (thesaurus_database == "") thesaurus_database = findResourceFile("th_en_US_v2.dat", true, preferredPaths, fallBackPaths);
@@ -2039,7 +2039,7 @@ void ConfigManager::activateInternalViewer(bool activated)
 	QLineEdit *le = pdflatexEdit;
 	REQUIRE(le);
 	if (le->text().contains("synctex")) return;
-	if (!UtilsUi::txsConfirm(tr("To fully utilize the internal pdf-viewer, synctex has to be activated. Shall TeXstudio do it now?")))
+	if (!UtilsUi::txsConfirm(tr("To fully utilize the internal pdf-viewer, synctex has to be activated. Shall AiTexStudio do it now?")))
 		return;
 	QString zw = le->text();
 	zw.replace("pdflatex ", "pdflatex -synctex=1 ", Qt::CaseSensitive);

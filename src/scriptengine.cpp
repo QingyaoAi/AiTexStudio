@@ -746,7 +746,7 @@ bool scriptengine::needWritePrivileges(const QString &fn, const QString &param)
     if (writeSecurityMode == 0) return false;
     if (hasWritePrivileges()) return true;
     QMessageBox messageBox;
-    messageBox.setWindowTitle("TeXstudio script watcher");
+    messageBox.setWindowTitle("AiTexStudio script watcher");
     messageBox.setIcon(QMessageBox::Question);
     messageBox.setText(tr("The current script has requested to enter privileged write mode and call following function:\n%1\n\nDo you trust this script?").arg(fn + "(\"" + param + "\")"));
     QAbstractButton *acceptButton =  messageBox.addButton(tr("Yes, allow this call"), QMessageBox::AcceptRole);
@@ -768,7 +768,7 @@ bool scriptengine::needReadPrivileges(const QString &fn, const QString &param)
     if (readSecurityMode == 0) return false;
     if (hasReadPrivileges()) return true;
     QMessageBox messageBox;
-    messageBox.setWindowTitle("TeXstudio script watcher");
+    messageBox.setWindowTitle("AiTexStudio script watcher");
     messageBox.setIcon(QMessageBox::Question);
     messageBox.setText(tr("The current script has requested to enter privileged mode and read the following value:\n%1\n\nDo you trust this script?").arg(fn + "(\"" + param + "\")"));
     QAbstractButton *acceptButton =  messageBox.addButton(tr("Yes, allow this reading"), QMessageBox::AcceptRole);

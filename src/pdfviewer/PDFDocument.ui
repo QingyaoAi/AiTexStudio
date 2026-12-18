@@ -61,7 +61,7 @@
   </widget>
   <action name="actionAbout_TW">
    <property name="text">
-    <string>&amp;About TeXstudio...</string>
+    <string>&amp;About AiTexStudio...</string>
    </property>
    <property name="menuRole">
     <enum>QAction::AboutRole</enum>
@@ -332,7 +332,7 @@
   </action>
   <action name="actionPreferences">
    <property name="text">
-    <string>&amp;Configure TeXstudio</string>
+    <string>&amp;Configure AiTexStudio</string>
    </property>
    <property name="menuRole">
     <enum>QAction::PreferencesRole</enum>
@@ -458,7 +458,7 @@
   </action>
   <action name="actionQuit_TeXworks">
    <property name="text">
-    <string>&amp;Quit TeXstudio</string>
+    <string>&amp;Quit AiTexStudio</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+Q</string>

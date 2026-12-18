@@ -27,6 +27,6 @@ jobs:
       run: make -j 4
 
     - name: Test
-      run: QT_QPA_PLATFORM=offscreen ./texstudio --auto-tests
+      run: QT_QPA_PLATFORM=offscreen ./AiTexStudio --auto-tests
 
 

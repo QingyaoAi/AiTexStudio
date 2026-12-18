@@ -9,11 +9,11 @@ IDI_ICON1               ICON    DISCARDABLE     "texstudio.ico"
     {
         BLOCK "000004B0"
         {
-            VALUE "CompanyName",        "TeXstudio\0"
+            VALUE "CompanyName",        "AiTexStudio\0"
             VALUE "FileDescription",    "LaTeX editor\0"
             VALUE "FileVersion",        "git\0"
-            VALUE "OriginalFilename",   "texstudio.exe\0"
-            VALUE "ProductName",        "TeXstudio\0"
+            VALUE "OriginalFilename",   "AiTexStudio.exe\0"
+            VALUE "ProductName",        "AiTexStudio\0"
             VALUE "ProductVersion",     "git\0"
         }
     }

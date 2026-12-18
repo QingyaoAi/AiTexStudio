@@ -1,5 +1,5 @@
 #!/bin/sh
-echo "TeXstudio compilation :"
+echo "AiTexStudio compilation :"
 echo "----------------------------------------"
 
 #helper functions
@@ -61,7 +61,7 @@ readoption "Do you want to enable the debug logger?" no
 OPTION_DEBUG_LOGGER=$NEWVALUE
 
 if [ "$SYSTEM" = 1 ]; then
-	readoption "Do you want to install TexStudio after building it?" yes;
+	readoption "Do you want to install AiTexStudio after building it?" yes;
 	DO_INSTALL=$NEWVALUE
 else
 	DO_INSTALL=no
@@ -85,7 +85,7 @@ echo "Compilation done"
 if [ "$DO_INSTALL" = yes ]; then
 	cmake --build ./build -t install
 	echo "Installation done"
-	echo "Icons and desktop file can be found in the $PREFIX/share/texstudio directory"
+	echo "Icons and desktop file can be found in the $PREFIX/share/AiTexStudio directory"
 fi
 # set the -spec option, if necessary. Ex : qmake -spec linux-g++ PREFIX=$PREFIX texstudio.pro
 exit 0

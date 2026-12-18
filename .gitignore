@@ -18,6 +18,9 @@ cov-int/
 # ignore macOS compiling result
 git_revision.o
 texstudio.app/
+AiTexStudio.app/
+.build/
+.swiftpm/
 build*/
 symbols-ng/generate
 symbols-ng/batik*

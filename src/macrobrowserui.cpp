@@ -105,7 +105,7 @@ void MacroBrowserUI::requestMacroList(QTreeWidgetItem *currentItem,const bool &i
     }
 
     QNetworkRequest request = QNetworkRequest(QUrl(url));
-    request.setRawHeader("User-Agent", "TeXstudio Macro Browser");
+    request.setRawHeader("User-Agent", "AiTexStudio Macro Browser");
     request.setAttribute(mbAttributeIsFile,isFile);
     request.setAttribute(mbAttributeItem,QVariant::fromValue(currentItem));
     QNetworkReply *reply = networkManager->get(request);

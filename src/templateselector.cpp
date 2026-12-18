@@ -183,7 +183,7 @@ void TemplateSelector::makeRequest(QString url, QString path,QTreeWidgetItem *it
         m_url=url;
     }
     QNetworkRequest request = QNetworkRequest(QUrl(m_url));
-    request.setRawHeader("User-Agent", "TeXstudio Template Browser");
+    request.setRawHeader("User-Agent", "AiTexStudio Template Browser");
     request.setAttribute(tplAttributeDirectURL,download);
     request.setAttribute(tplAttributeURL,url);
     request.setAttribute(tplAttributePath,path);

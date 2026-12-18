@@ -340,7 +340,7 @@ void AIChatAssistant::slotSend(bool fromToolCall)
     if(url.endsWith("/v1/messages")){
         // anthropic compatible API
         QNetworkRequest request = QNetworkRequest(QUrl(url));
-        request.setRawHeader("User-Agent", "TeXstudio Chat Assistant");
+        request.setRawHeader("User-Agent", "AiTexStudio Chat Assistant");
         request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
         request.setRawHeader("Accept", "application/json");
         request.setRawHeader("x-api-key", QString("%1").arg(config->ai_apikey).toUtf8());
@@ -349,7 +349,7 @@ void AIChatAssistant::slotSend(bool fromToolCall)
     }else{
         // openAI compatible API
         QNetworkRequest request = QNetworkRequest(QUrl(url));
-        request.setRawHeader("User-Agent", "TeXstudio Chat Assistant");
+        request.setRawHeader("User-Agent", "AiTexStudio Chat Assistant");
         request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
         request.setRawHeader("Accept", "application/json");
         request.setRawHeader("Authorization", QString("Bearer %1").arg(config->ai_apikey).toUtf8());

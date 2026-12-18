@@ -1526,7 +1526,7 @@ void Texstudio::setupMenus()
 
 	//---options---
 	menu = newManagedMenu("main/options", tr("&Options"));
-	newManagedAction(menu, "config", tr("&Configure TeXstudio..."), SLOT(generalOptions()), 0, "configure")->setMenuRole(QAction::PreferencesRole);
+	newManagedAction(menu, "config", tr("&Configure AiTexStudio..."), SLOT(generalOptions()), 0, "configure")->setMenuRole(QAction::PreferencesRole);
 
 	menu->addSeparator();
 	newManagedAction(menu, "loadProfile", tr("Load &Profile..."), SLOT(loadProfile()));
@@ -1560,7 +1560,7 @@ void Texstudio::setupMenus()
     newManagedAction(menu, "checklt", tr("Check LanguageTool"), SLOT(checkLanguageTool()));
     newManagedAction(menu, "showsettings", tr("Show settings"), SLOT(showSettings()));
 	newManagedAction(menu, "bugreport", tr("Bugs Report/Feature Request"), SLOT(openBugsAndFeatures()));
-	newManagedAction(menu, "appinfo", tr("About TeXstudio..."), SLOT(helpAbout()), 0, APPICON)->setMenuRole(QAction::AboutRole);
+	newManagedAction(menu, "appinfo", tr("About AiTexStudio..."), SLOT(helpAbout()), 0, APPICON)->setMenuRole(QAction::AboutRole);
 
 	//additional elements for development
 
@@ -3125,7 +3125,7 @@ void Texstudio::fileSaveAs(const QString &fileName, const bool saveSilently)
 				UtilsUi::txsWarning(tr("Saving under the name\n"
 				              "%1\n"
 				              "is currently not possible because a modified version of a file\n"
-				              "with this name is open in TeXstudio. You have to save or close\n"
+				              "with this name is open in AiTexStudio. You have to save or close\n"
 				              "this other file before you can overwrite it.").arg(fn));
 				return;
 			}
@@ -3768,7 +3768,7 @@ void Texstudio::fileLoadSession()
 			openDir = doc->getFileInfo().path();
 		}
 	}
-    QString fn = FileDialog::getOpenFileName(this, tr("Load Session"), openDir, tr("TeXstudio Session") + " (*.txss2 *.txss)");
+    QString fn = FileDialog::getOpenFileName(this, tr("Load Session"), openDir, tr("AiTexStudio Session") + " (*.txss2 *.txss)");
 	if (fn.isNull()) return;
 	loadSession(fn);
 	recentSessionList->addFilenameToList(fn);
@@ -3786,7 +3786,7 @@ void Texstudio::fileSaveSession()
 		}
 	}
 
-	QString fn = FileDialog::getSaveFileName(this, tr("Save Session"), openDir, tr("TeXstudio Session") + " (*." + Session::fileExtension() + ")");
+	QString fn = FileDialog::getSaveFileName(this, tr("Save Session"), openDir, tr("AiTexStudio Session") + " (*." + Session::fileExtension() + ")");
 	if (fn.isNull()) return;
     if(!fn.endsWith(Session::fileExtension())){
         fn=replaceFileExtension(fn, Session::fileExtension(),true);
@@ -5087,7 +5087,7 @@ void Texstudio::saveSettings(const QString &configName)
 
 void Texstudio::restoreDefaultSettings()
 {
-	if (!UtilsUi::txsConfirmWarning(tr("This will reset all settings to their defaults. At the end, TeXstudio will be closed. Please start TeXstudio manually anew afterwards.\n\nDo you want to continue?"))) {
+	if (!UtilsUi::txsConfirmWarning(tr("This will reset all settings to their defaults. At the end, AiTexStudio will be closed. Please start AiTexStudio manually anew afterwards.\n\nDo you want to continue?"))) {
 		return;
 	}
 	if (canCloseNow(false)) {
@@ -5758,7 +5758,7 @@ void Texstudio::insertBib()
 	insertTag(tag, 0, 1);
 	outputView->setMessage(QString("The argument to \\bibliography refers to the bib file (without extension)\n") +
 	                       "which should contain your database in BibTeX format.\n" +
-                           "TeXstudio inserts automatically the base name of the TeX file");
+                           "AiTexStudio inserts automatically the base name of the TeX file");
 }
 /*!
  * \brief open file which was double clicked in the file explorer (dock)
@@ -6712,7 +6712,7 @@ void Texstudio::runInternalPdfViewer(const QFileInfo &master, const QString &opt
 #else
     Q_UNUSED(master)
     Q_UNUSED(options)
-    UtilsUi::txsCritical(tr("You have called the command to open the internal pdf viewer.\nHowever, you are using a version of TeXstudio that was compiled without the internal pdf viewer."));
+    UtilsUi::txsCritical(tr("You have called the command to open the internal pdf viewer.\nHowever, you are using a version of AiTexStudio that was compiled without the internal pdf viewer."));
 #endif
 }
 
@@ -12059,18 +12059,18 @@ void Texstudio::recoverFromCrash()
 
 
 	QMessageBox *mb = new QMessageBox();  //Don't use the standard methods like ::critical, because they load an icon, which will cause a crash again with gtk. ; mb must be on the heap, or continuing a paused loop can crash
-	mb->setWindowTitle(tr("TeXstudio Emergency"));
+	mb->setWindowTitle(tr("AiTexStudio Emergency"));
 	QString backtraceMsg;
 	if (QFileInfo(backtraceFilename).exists()) {
 		qDebug() << backtraceFilename;
 		backtraceMsg = tr("A backtrace was written to\n%1\nPlease provide this file if you send a bug report.\n\n").arg(QDir::toNativeSeparators(backtraceFilename));
 	}
 	if (!wasLoop) {
-        mb->setText(tr( "TeXstudio has CRASHED due to a %1.\n\n%2Do you want to keep TeXstudio running? This may cause data corruption.").arg(name,backtraceMsg));
+        mb->setText(tr( "AiTexStudio has CRASHED due to a %1.\n\n%2Do you want to keep AiTexStudio running? This may cause data corruption.").arg(name,backtraceMsg));
 		mb->setDefaultButton(mb->addButton(tr("Yes, try to recover"), QMessageBox::AcceptRole));
 		mb->addButton(tr("No, kill the program"), QMessageBox::RejectRole); //can't use destructiverole, it always becomes rejectrole
 	} else {
-		mb->setText(tr( "TeXstudio has been paused due to a possible endless loop.\n\n%1Do you want to keep the program running? This may cause data corruption.").arg(backtraceMsg));
+		mb->setText(tr( "AiTexStudio has been paused due to a possible endless loop.\n\n%1Do you want to keep the program running? This may cause data corruption.").arg(backtraceMsg));
 		mb->setDefaultButton(mb->addButton(tr("Yes, stop the loop and try to recover"), QMessageBox::AcceptRole));
 		mb->addButton(tr("Yes, continue the loop"), QMessageBox::RejectRole);
 		mb->addButton(tr("No, kill the program"), QMessageBox::DestructiveRole);
@@ -12150,13 +12150,13 @@ void Texstudio::threadCrashed()
 
 	fprintf(stderr, "crashed with signal %s in thread %s\n", qPrintable(signal), qPrintable(threadName));
 
-	int btn = QMessageBox::warning(this, tr("TeXstudio Emergency"),
-                                   tr("TeXstudio has CRASHED due to a %1 in thread %2.\nThe thread has been stopped.\nDo you want to keep TeXstudio running? This may cause data corruption.").arg(signal,threadId),
+	int btn = QMessageBox::warning(this, tr("AiTexStudio Emergency"),
+                                   tr("AiTexStudio has CRASHED due to a %1 in thread %2.\nThe thread has been stopped.\nDo you want to keep AiTexStudio running? This may cause data corruption.").arg(signal,threadId),
                                    QMessageBox::Yes|QMessageBox::No, QMessageBox::Yes);
     if (btn == QMessageBox::No) {
 		killAtCrashedThread = thread;
 		ThreadBreaker::sleep(10);
-		QMessageBox::warning(this, tr("TeXstudio Emergency"), tr("I tried to die, but nothing happened."));
+		QMessageBox::warning(this, tr("AiTexStudio Emergency"), tr("I tried to die, but nothing happened."));
 	}
 }
 
@@ -12223,12 +12223,12 @@ void Texstudio::checkLatexInstall()
 #endif
     result += *buffer + "\n";
 
-	result += "\nTeXstudio:\n";
+	result += "\nAiTexStudio:\n";
 	result += "Path        : " + QDir::toNativeSeparators(QCoreApplication::applicationFilePath()) + "\n";
 	result += "Program call: " + QCoreApplication::arguments().join(" ") + "\n";
 	result += "Setting file: " + QDir::toNativeSeparators(configManager.configFileName) + "\n";
 
-	result += "\nCommand configuration in TeXstudio:\n";
+	result += "\nCommand configuration in AiTexStudio:\n";
 	const CommandMapping &cmds = buildManager.getAllCommands();
 	foreach (const CommandInfo &ci, cmds)
 		result += QString("    %1 (%2)%3: %4\n").arg(ci.displayName).arg(ci.id).arg(ci.rerunCompiler ? " (r)" : "").arg(ci.commandLine);
@@ -12843,7 +12843,7 @@ void Texstudio::colorSchemeChanged(Qt::ColorScheme colorScheme)
  * \brief open webpage with txs issue submit
  */
 void Texstudio::openBugsAndFeatures() {
-	QDesktopServices::openUrl(QUrl("https://github.com/texstudio-org/texstudio/issues/"));
+	QDesktopServices::openUrl(QUrl("https://github.com/QingyaoAi/AiTexStudio/issues/"));
 }
 /*!
  * \brief manipulate QMainWindowTabBar which contains the tabbed QDockWidget to only show icons

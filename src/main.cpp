@@ -166,7 +166,7 @@ QStringList parseArguments(const QStringList &args, bool &outStartAlways)
 bool handleCommandLineOnly(const QStringList &cmdLine) {
 	// note: stdout is not supported for Win GUI applications. Will simply not output anything there.
 	if (cmdLine.contains("--help")) {
-		QTextStream(stdout) << "Usage: texstudio [options] [file]\n"
+		QTextStream(stdout) << "Usage: AiTexStudio [options] [file]\n"
 							<< "\n"
 							<< "Options:\n"
 							<< "  --config DIR              use the specified settings directory\n"
@@ -187,7 +187,7 @@ bool handleCommandLineOnly(const QStringList &cmdLine) {
 	}
 
 	if (cmdLine.contains("--version")) {
-        QTextStream(stdout) << "TeXstudio " << TXSVERSION << " (" << TEXSTUDIO_GIT_REVISION << ")\n";
+        QTextStream(stdout) << TEXSTUDIO << " " << TXSVERSION << " (" << TEXSTUDIO_GIT_REVISION << ")\n";
 		return true;
 	}
 
@@ -226,7 +226,7 @@ int main(int argc, char **argv)
 
 	a.setApplicationName( TEXSTUDIO );
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 7, 0)) && defined(Q_OS_LINUX)
-	a.setDesktopFileName("texstudio");
+	a.setDesktopFileName("AiTexStudio");
 #endif
 	a.init(cmdLine); // Initialization takes place only if there is no other instance running.
 

@@ -1084,8 +1084,8 @@ ExpandedCommands BuildManager::expandCommandLine(const QString &str, ExpandingOp
                                                    "defined as a command-chain containing %2 commands. This is beyond "
                                                    "the specification and may lead to surprising side-effects.\n\n"
                                                    "Please change your configuration and define command lists only at "
-                                                   "'Options -> Configure TeXstudio -> Build' not at "
-                                                   "'Options -> Configure TeXstudio -> Commands'.")).arg(cmd).arg(ecNew.commands.length()));
+                                                   "'Options -> Configure AiTexStudio -> Build' not at "
+                                                   "'Options -> Configure AiTexStudio -> Commands'.")).arg(cmd).arg(ecNew.commands.length()));
                 }
                 QList<CommandToRun> &newPart = ecNew.commands;
 
@@ -1665,7 +1665,7 @@ bool BuildManager::checkExpandedCommands(const ExpandedCommands &expansion)
 		emit processNotification(tr("Error: No command expanded"));
 		if (!BuildManager_hadSuccessfulProcessStart) {
 			emit processNotification("<br>" + tr("<b>Make sure that you have installed a (La)TeX distribution</b> e.g. MiKTeX or TeX Live, and have set the correct paths to this distribution on the command configuration page.<br>"
-			                                     "A (La)TeX editor like TeXstudio cannot work without the (La)TeX commands provided by such a distribution."));
+			                                     "A (La)TeX editor like AiTexStudio cannot work without the (La)TeX commands provided by such a distribution."));
 		}
 		return false;
 	}
@@ -1678,7 +1678,7 @@ bool BuildManager::checkExpandedCommands(const ExpandedCommands &expansion)
 			                         QString("\n    %1: %2").arg(tr("Primary Command"), expansion.primaryCommand));
 			if (!BuildManager_hadSuccessfulProcessStart) {
 				emit processNotification("<br>" + tr("<b>Make sure that you have installed a (La)TeX distribution</b> e.g. MiKTeX or TeX Live, and have set the correct paths to this distribution on the command configuration page.<br>"
-				                                     "A (La)TeX editor like TeXstudio cannot work without the (La)TeX commands provided by such a distribution."));
+				                                     "A (La)TeX editor like AiTexStudio cannot work without the (La)TeX commands provided by such a distribution."));
 			}
 			return false;
 		}
@@ -2858,7 +2858,7 @@ void ProcessX::onError(ProcessError error)
 
 		if (!BuildManager_hadSuccessfulProcessStart)
 			emit processNotification("<br>" + tr("<b>Make sure that you have installed a (La)TeX distribution</b> e.g. MiKTeX or TeX Live, and have set the correct paths to this distribution on the command configuration page.<br>"
-			                                     "A (La)TeX editor like TeXstudio cannot work without the (La)TeX commands provided by such a distribution."));
+			                                     "A (La)TeX editor like AiTexStudio cannot work without the (La)TeX commands provided by such a distribution."));
 
 	} else if (error == Crashed)
 		emit processNotification(tr("Error: Command crashed: %1").arg(cmd));

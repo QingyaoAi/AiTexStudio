@@ -1,7 +1,7 @@
 #ifndef Header_UtilsVersion
 #define Header_UtilsVersion
 
-#define TEXSTUDIO "TeXstudio"
+#define TEXSTUDIO "AiTexStudio"
 
 #define TXSVERSION "4.9.11"
 

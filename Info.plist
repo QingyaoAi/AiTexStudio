@@ -38,13 +38,13 @@
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleExecutable</key>
-	<string>texstudio</string>
+	<string>AiTexStudio</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright (c) 2003-2007, Pascal Brachet, 2008-2019 Benito van der Zander</string>
 	<key>CFBundleIdentifier</key>
-	<string>texstudio</string>
+	<string>com.qingyaoai.AiTexStudio</string>
 	<key>CFBundleName</key>
-	<string>TeXstudio</string>
+	<string>AiTexStudio</string>
 	<key>CFBundleShortVersionString</key>
 	<string>4.9.11</string>
 	<key>AppleMagnifiedMode</key>

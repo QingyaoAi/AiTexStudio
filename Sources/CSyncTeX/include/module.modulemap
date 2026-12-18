@@ -1,0 +1,4 @@
+module CSyncTeX {
+    umbrella header "CSyncTeX.h"
+    export *
+}
